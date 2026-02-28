@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sriram - Saveetha University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <header class="header floating">
+        <h1>Sriram</h1>
+        <p class="subtitle"
+            style="font-size: 1.5rem; color: var(--neon-blue); margin-top: 5px; text-transform: uppercase; letter-spacing: 2px;">
+            Saveetha University</p>
+    </header>
+
+    <main class="container">
+        <!-- Attendance Calculator -->
+        <section class="card floating" id="attendance-card">
+            <h2>Attendance Calculator</h2>
+            <div class="input-group">
+                <label for="total-classes">Total Classes Conducted</label>
+                <input type="number" id="total-classes" min="0" placeholder="e.g., 40">
+            </div>
+            <div class="input-group">
+                <label for="attended-classes">Classes Attended</label>
+                <input type="number" id="attended-classes" min="0" placeholder="e.g., 28">
+            </div>
+            <button onclick="calculateAttendance()" class="glow-btn">Calculate</button>
+            <div id="attendance-result" class="result"></div>
+        </section>
+
+        <!-- CGPA Calculator -->
+        <section class="card floating" id="cgpa-card">
+            <h2>CGPA Calculator</h2>
+            <div class="grade-inputs">
+                <!-- Grade S -->
+                <div class="grade-row">
+                    <div class="grade-label">
+                        <span class="letter s-grade">S</span>
+                        <span>Grade S</span>
+                    </div>
+                    <div class="grade-input-wrapper">
+                        <label for="grade-s">Subjects</label>
+                        <input type="number" id="grade-s" min="0" value="0">
+                    </div>
+                </div>
+                <!-- Grade A -->
+                <div class="grade-row">
+                    <div class="grade-label">
+                        <span class="letter a-grade">A</span>
+                        <span>Grade A</span>
+                    </div>
+                    <div class="grade-input-wrapper">
+                        <label for="grade-a">Subjects</label>
+                        <input type="number" id="grade-a" min="0" value="0">
+                    </div>
+                </div>
+                <!-- Grade B -->
+                <div class="grade-row">
+                    <div class="grade-label">
+                        <span class="letter b-grade">B</span>
+                        <span>Grade B</span>
+                    </div>
+                    <div class="grade-input-wrapper">
+                        <label for="grade-b">Subjects</label>
+                        <input type="number" id="grade-b" min="0" value="0">
+                    </div>
+                </div>
+                <!-- Grade C -->
+                <div class="grade-row">
+                    <div class="grade-label">
+                        <span class="letter c-grade">C</span>
+                        <span>Grade C</span>
+                    </div>
+                    <div class="grade-input-wrapper">
+                        <label for="grade-c">Subjects</label>
+                        <input type="number" id="grade-c" min="0" value="0">
+                    </div>
+                </div>
+                <!-- Grade D -->
+                <div class="grade-row">
+                    <div class="grade-label">
+                        <span class="letter d-grade">D</span>
+                        <span>Grade D</span>
+                    </div>
+                    <div class="grade-input-wrapper">
+                        <label for="grade-d">Subjects</label>
+                        <input type="number" id="grade-d" min="0" value="0">
+                    </div>
+                </div>
+                <!-- Grade E -->
+                <div class="grade-row">
+                    <div class="grade-label">
+                        <span class="letter e-grade">E</span>
+                        <span>Grade E</span>
+                    </div>
+                    <div class="grade-input-wrapper">
+                        <label for="grade-e">Subjects</label>
+                        <input type="number" id="grade-e" min="0" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button onclick="calculateSIMATSCGPA()" class="glow-btn">Calculate CGPA</button>
+                <button onclick="resetCGPA()" class="glow-btn alert">Reset All</button>
+            </div>
+            <div id="cgpa-result" class="result"></div>
+        </section>
+
+        <!-- 100-Year Calendar -->
+        <section class="card floating" id="calendar-card">
+            <h2>100-Year Calendar (2000-2100)</h2>
+            <div class="calendar-controls">
+                <select id="month-select" onchange="generateCalendar()"></select>
+                <select id="year-select" onchange="generateCalendar()"></select>
+            </div>
+            <div class="calendar-grid">
+                <div class="day-name">Sun</div>
+                <div class="day-name">Mon</div>
+                <div class="day-name">Tue</div>
+                <div class="day-name">Wed</div>
+                <div class="day-name">Thu</div>
+                <div class="day-name">Fri</div>
+                <div class="day-name">Sat</div>
+            </div>
+            <div class="calendar-dates" id="calendar-dates"></div>
+        </section>
+
+        <!-- Age Calculator -->
+        <section class="card floating" id="age-card">
+            <h2>Age Calculator</h2>
+            <div class="dob-inputs">
+                <div class="input-group">
+                    <label for="dob-day">Day</label>
+                    <input type="number" id="dob-day" min="1" max="31" placeholder="DD">
+                </div>
+                <div class="input-group">
+                    <label for="dob-month">Month</label>
+                    <input type="number" id="dob-month" min="1" max="12" placeholder="MM">
+                </div>
+                <div class="input-group">
+                    <label for="dob-year">Year</label>
+                    <input type="number" id="dob-year" min="1900" max="2100" placeholder="YYYY">
+                </div>
+            </div>
+            <button onclick="calculateAge()" class="glow-btn">Calculate Age</button>
+            <div id="age-result" class="result"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer floating">
+        <p>Connect with me</p>
+        <div class="social-links">
+            <a href="mailto:chamakurisriram30@gmail.com" class="social-btn email" title="Email Me">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/chamakuri-sriram-6953152ba?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+                target="_blank" class="social-btn linkedin" rel="noopener noreferrer">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.instagram.com/sriram__chamakuri?igsh=MTBhOW5wcnVpaTRqZA%3D%3D&utm_source=qr"
+                target="_blank" class="social-btn instagram" rel="noopener noreferrer">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+        <p class="copyright">© 2026 Sriram Chamakuri. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Firebase SDK Setup -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+        import { getDatabase } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBJRmDmun4FF4XtXmnlyZlBczrSJrQj4fQ",
+            authDomain: "dialy-water.firebaseapp.com",
+            projectId: "dialy-water",
+            storageBucket: "dialy-water.firebasestorage.app",
+            messagingSenderId: "990304703055",
+            appId: "1:990304703055:web:4d3f64b8607c8b247e503a",
+            measurementId: "G-0XK8QFW104"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+
+        // Initialize Databases
+        const firestoreDb = getFirestore(app);
+        window.firebaseApp = app;
+
+        // Create a universal save function to push data from your script.js
+        window.saveDataToFirebase = async (collectionName, data) => {
+            try {
+                const docRef = await addDoc(collection(firestoreDb, collectionName), {
+                    ...data,
+                    timestamp: new Date().toISOString()
+                });
+                console.log(`Document written to ${collectionName} with ID: `, docRef.id);
+            } catch (e) {
+                console.error("Error adding document to Firebase: ", e);
+            }
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
